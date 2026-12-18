@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-17 00:00Z (pin roadmap_progress boundary behaviours)
+Last updated: 2026-12-17 23:55Z (pin sync_readme boundary behaviours)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 110 | 123 | 89% |
+| 9 (backlog) | Backlog | 114 | 127 | 90% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -402,6 +402,11 @@ families.
 - [x] **9.122** Pin `counts` boundary behaviour in `tests/unit/test_roadmap_progress_counts.py`: minimal checklist, backlog excluded from readiness, gates counted and missing-phase refusal (#197).
 - [x] **9.123** Pin `render` boundary behaviour in `tests/unit/test_roadmap_progress_render.py`: backlog after phases, gates last and empty row list (#198).
 
+- [x] **9.124** Pin `count_tests` boundary behaviour in `tests/unit/test_sync_readme_count_tests_boundary.py`: collected count, skipped subtraction and fallback when pytest is unavailable (#212).
+- [x] **9.125** Pin `generate_metrics_table` boundary behaviour in `tests/unit/test_sync_readme_generate_metrics_table_boundary.py`: zero counts and representative counts (#213).
+- [x] **9.126** Pin `build_badge_json` boundary behaviour in `tests/unit/test_sync_readme_build_badge_json_boundary.py`: empty strings and representative values (#214).
+- [x] **9.127** Pin `sync` boundary behaviour in `tests/unit/test_sync_readme_sync_boundary.py`: check passes on current files and fails on stale README (#216).
+
 ## 6. Dependency map (critical path)
 
 `0.4, 0.5 -> 1.1 -> 1.4 -> 2.1 -> 2.2, 2.4, 2.5, 2.7 -> 3.1, 3.4, 3.6 -> 3.9, 3.10 -> 4.1 -> 4.3 -> 4.4 -> 4.5 -> 5.5`
@@ -445,6 +450,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-17 23:55 | Close #212, #213, #214 and #216: add focused boundary tests for `count_tests`, `generate_metrics_table`, `build_badge_json` and `sync`. | 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-17 00:00 | Close #193, #196, #197 and #198: add focused boundary tests for `Count.row`, `_title`, `counts` and `render` in `scripts/roadmap_progress.py`. | 9.120, 9.121, 9.122, 9.123 |
 | 2026-12-17 09:25 | Close #165, #166, #178 and #179: add focused boundary tests for `render_telemetry`, `render_json`, `install_script` and `commit`. | 9.116, 9.117, 9.118, 9.119 |
 | 2026-12-17 09:17 | Close #169, #170, #180 and #181: add focused boundary tests for `build_site.main`, `bypass_probe._join`, `bypass_probe.scan` and `bypass_probe.still_parses`. | 9.112, 9.113, 9.114, 9.115 |
