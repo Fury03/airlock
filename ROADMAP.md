@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-18 07:37Z (pin `_reject_unusable_flags` boundary behaviour)
+Last updated: 2026-12-18 07:39Z (pin `_file_counts` boundary behaviour)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 111 | 124 | 90% |
+| 9 (backlog) | Backlog | 112 | 125 | 90% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -402,6 +402,7 @@ families.
 - [x] **9.122** Pin `counts` boundary behaviour in `tests/unit/test_roadmap_progress_counts.py`: minimal checklist, backlog excluded from readiness, gates counted and missing-phase refusal (#197).
 - [x] **9.123** Pin `render` boundary behaviour in `tests/unit/test_roadmap_progress_render.py`: backlog after phases, gates last and empty row list (#198).
 - [x] **9.124** Pin `_reject_unusable_flags` boundary behaviour in `tests/unit/test_cli_reject_unusable_flags_boundary.py`: no flag accepted in every mode, an empty flag still refused, and which flag the message names when both are given (#229).
+- [x] **9.125** Pin `_file_counts` boundary behaviour in `tests/unit/test_cli_file_counts_boundary.py`: Call the function directly: empty index, a hashed entry counted as read, a skip that kept its digest counted as skipped, and a skip total off by one in either direction (#230).
 
 ## 6. Dependency map (critical path)
 
@@ -446,6 +447,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-18 07:39 | Close #230: add a focused boundary test for `_file_counts`. | 9.125 |
 | 2026-12-18 07:37 | Close #229: add a focused boundary test for `_reject_unusable_flags`. | 9.124 |
 | 2026-12-17 00:00 | Close #193, #196, #197 and #198: add focused boundary tests for `Count.row`, `_title`, `counts` and `render` in `scripts/roadmap_progress.py`. | 9.120, 9.121, 9.122, 9.123 |
 | 2026-12-17 09:25 | Close #165, #166, #178 and #179: add focused boundary tests for `render_telemetry`, `render_json`, `install_script` and `commit`. | 9.116, 9.117, 9.118, 9.119 |
